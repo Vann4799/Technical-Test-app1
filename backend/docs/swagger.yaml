@@ -1,0 +1,286 @@
+basePath: /api
+definitions:
+  controllers.mahasiswaRequest:
+    properties:
+      alamat:
+        type: string
+      email:
+        type: string
+      jurusan_id:
+        type: integer
+      nama:
+        type: string
+      nim:
+        type: string
+      tanggal_lahir:
+        type: string
+      umur:
+        type: integer
+    type: object
+  services.JurusanInput:
+    properties:
+      fakultas:
+        type: string
+      jenjang:
+        type: string
+      nama_jurusan:
+        type: string
+    type: object
+  utils.APIResponse:
+    properties:
+      data: {}
+      errors: {}
+      message:
+        type: string
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+      success:
+        type: boolean
+    type: object
+  utils.Pagination:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: REST API untuk mengelola data mahasiswa dan jurusan.
+  title: Sistem Manajemen Data Mahasiswa API
+  version: "1.0"
+paths:
+  /dashboard/summary:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Get dashboard summary
+      tags:
+      - Dashboard
+  /jurusan:
+    get:
+      parameters:
+      - description: Search keyword
+        in: query
+        name: search
+        type: string
+      - description: Sort field
+        in: query
+        name: sort
+        type: string
+      - description: asc or desc
+        in: query
+        name: order
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Get all jurusan
+      tags:
+      - Jurusan
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Jurusan payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/services.JurusanInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Create jurusan
+      tags:
+      - Jurusan
+  /jurusan/{id}:
+    delete:
+      parameters:
+      - description: Jurusan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Delete jurusan
+      tags:
+      - Jurusan
+    get:
+      parameters:
+      - description: Jurusan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Get detail jurusan
+      tags:
+      - Jurusan
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Jurusan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Jurusan payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/services.JurusanInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Update jurusan
+      tags:
+      - Jurusan
+  /mahasiswa:
+    get:
+      parameters:
+      - description: Search by nama or NIM
+        in: query
+        name: search
+        type: string
+      - description: Filter by jurusan
+        in: query
+        name: jurusan_id
+        type: integer
+      - description: Sort field
+        in: query
+        name: sort
+        type: string
+      - description: asc or desc
+        in: query
+        name: order
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Get all mahasiswa
+      tags:
+      - Mahasiswa
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Mahasiswa payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controllers.mahasiswaRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Create mahasiswa
+      tags:
+      - Mahasiswa
+  /mahasiswa/{id}:
+    delete:
+      parameters:
+      - description: Mahasiswa ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Delete mahasiswa
+      tags:
+      - Mahasiswa
+    get:
+      parameters:
+      - description: Mahasiswa ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Get detail mahasiswa
+      tags:
+      - Mahasiswa
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Mahasiswa ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Mahasiswa payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controllers.mahasiswaRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Update mahasiswa
+      tags:
+      - Mahasiswa
+swagger: "2.0"

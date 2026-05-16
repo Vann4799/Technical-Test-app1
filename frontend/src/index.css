@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  color: #0f172a;
+  background: #f5f7fb;
+  font-family:
+    "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 32rem),
+    linear-gradient(135deg, #f8fafc 0%, #eef4f8 46%, #f7f9fc 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.shell-grid {
+  grid-template-columns: 292px minmax(0, 1fr);
+  transition: grid-template-columns 260ms ease;
+}
+
+.shell-grid.sidebar-collapsed {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .shell-grid,
+  .shell-grid.sidebar-collapsed {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app-surface {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.96)),
+    radial-gradient(circle at 85% 8%, rgba(56, 189, 248, 0.16), transparent 24rem);
+}
+
+.dark .app-surface {
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98)),
+    radial-gradient(circle at 85% 8%, rgba(20, 184, 166, 0.16), transparent 24rem);
+}
+
+.dark main {
+  color: #e5eefb;
+}
+
+.dark header {
+  border-color: rgba(51, 65, 85, 0.9);
+  background: rgba(15, 23, 42, 0.86);
+}
+
+.dark h1,
+.dark h2 {
+  color: #f8fafc;
+}
+
+.dark p {
+  color: inherit;
+}
+
+.dark section,
+.dark table,
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90,
+.dark .bg-white\/85,
+.dark .bg-white\/80 {
+  border-color: rgba(51, 65, 85, 0.8);
+}
+
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90,
+.dark .bg-white\/85,
+.dark .bg-white\/80 {
+  background-color: rgba(15, 23, 42, 0.92);
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/90,
+.dark .bg-slate-50\/80,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/60 {
+  background-color: rgba(30, 41, 59, 0.72);
+}
+
+.dark .bg-slate-100 {
+  background-color: rgba(51, 65, 85, 0.82);
+}
+
+.dark .text-slate-950,
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700 {
+  color: #f8fafc;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #cbd5e1;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-100 {
+  border-color: rgba(51, 65, 85, 0.88);
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: rgba(15, 23, 42, 0.92);
+  border-color: rgba(71, 85, 105, 0.9);
+  color: #f8fafc;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+.table-row-hover {
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
