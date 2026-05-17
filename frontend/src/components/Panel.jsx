@@ -2,7 +2,7 @@ export function Panel({ children, className = '' }) {
   return (
     <section
       className={[
-        'rounded-xl border border-slate-200/80 bg-white/95 shadow-[0_18px_45px_rgba(15,23,42,0.06)]',
+        'silver-panel-glow rounded-xl border border-zinc-200/80 bg-white/90 backdrop-blur-sm',
         className,
       ].join(' ')}
     >

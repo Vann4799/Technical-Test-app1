@@ -38,6 +38,10 @@ func (f *fakeMahasiswaRepository) FindByNIM(ctx context.Context, nim string, exc
 	return &models.Mahasiswa{ID: 88, NIM: nim}, nil
 }
 
+func (f *fakeMahasiswaRepository) FindDuplicateNames(ctx context.Context) ([]DuplicateNameGroup, error) {
+	return nil, nil
+}
+
 func (f *fakeMahasiswaRepository) List(ctx context.Context, params MahasiswaListParams) ([]models.Mahasiswa, int64, error) {
 	return nil, 0, nil
 }

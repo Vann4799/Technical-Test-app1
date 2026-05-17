@@ -60,6 +60,33 @@ func (r *GormMahasiswaRepository) FindByNIM(ctx context.Context, nim string, exc
 	return &mahasiswa, nil
 }
 
+func (r *GormMahasiswaRepository) FindDuplicateNames(ctx context.Context) ([]services.DuplicateNameGroup, error) {
+	var rows []struct {
+		Nama    string
+		Total   int64
+		NIMList string `gorm:"column:nim_list"`
+	}
+	err := r.db.WithContext(ctx).
+		Model(&models.Mahasiswa{}).
+		Select("LOWER(TRIM(nama)) as nama, COUNT(*) as total, STRING_AGG(nim, ', ' ORDER BY nim) as nim_list").
+		Group("LOWER(TRIM(nama))").
+		Having("COUNT(*) > 1").
+		Order("total desc, nama asc").
+		Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	groups := make([]services.DuplicateNameGroup, 0, len(rows))
+	for _, row := range rows {
+		groups = append(groups, services.DuplicateNameGroup{
+			Nama:  row.Nama,
+			Total: row.Total,
+			NIMs:  splitNIMList(row.NIMList),
+		})
+	}
+	return groups, nil
+}
+
 func (r *GormMahasiswaRepository) List(ctx context.Context, params services.MahasiswaListParams) ([]models.Mahasiswa, int64, error) {
 	var data []models.Mahasiswa
 	var total int64
@@ -80,4 +107,16 @@ func (r *GormMahasiswaRepository) List(ctx context.Context, params services.Maha
 		return nil, 0, err
 	}
 	return data, total, nil
+}
+
+func splitNIMList(value string) []string {
+	if strings.TrimSpace(value) == "" {
+		return nil
+	}
+	parts := strings.Split(value, ",")
+	result := make([]string, 0, len(parts))
+	for _, part := range parts {
+		result = append(result, strings.TrimSpace(part))
+	}
+	return result
 }

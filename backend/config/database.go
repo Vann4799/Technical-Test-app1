@@ -38,5 +38,13 @@ func ConnectDatabase() (*gorm.DB, error) {
 }
 
 func AutoMigrate(db *gorm.DB) error {
-	return db.AutoMigrate(&models.Jurusan{}, &models.Mahasiswa{})
+	if err := db.AutoMigrate(&models.Jurusan{}, &models.Mahasiswa{}); err != nil {
+		return err
+	}
+	if db.Migrator().HasIndex(&models.Mahasiswa{}, "idx_mahasiswa_email") {
+		if err := db.Migrator().DropIndex(&models.Mahasiswa{}, "idx_mahasiswa_email"); err != nil {
+			return err
+		}
+	}
+	return db.Migrator().CreateIndex(&models.Mahasiswa{}, "idx_mahasiswa_email")
 }

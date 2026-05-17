@@ -1,5 +1,10 @@
 basePath: /api
 definitions:
+  controllers.executeAgentRequest:
+    properties:
+      action_plan:
+        $ref: '#/definitions/services.AgentPlan'
+    type: object
   controllers.mahasiswaRequest:
     properties:
       alamat:
@@ -16,6 +21,29 @@ definitions:
         type: string
       umur:
         type: integer
+    type: object
+  services.AgentAction:
+    properties:
+      arguments:
+        additionalProperties: {}
+        type: object
+      summary:
+        type: string
+      tool:
+        type: string
+    type: object
+  services.AgentPlan:
+    properties:
+      actions:
+        items:
+          $ref: '#/definitions/services.AgentAction'
+        type: array
+      reply:
+        type: string
+      warnings:
+        items:
+          type: string
+        type: array
     type: object
   services.JurusanInput:
     properties:
@@ -55,6 +83,60 @@ info:
   title: Sistem Manajemen Data Mahasiswa API
   version: "1.0"
 paths:
+  /ai/agent:
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: preview or full_access
+        in: formData
+        name: mode
+        required: true
+        type: string
+      - description: Natural language prompt
+        in: formData
+        name: prompt
+        required: true
+        type: string
+      - description: Conversation ID
+        in: formData
+        name: conversation_id
+        type: string
+      - description: CSV, XLSX, or PDF file
+        in: formData
+        name: file
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Run AI Agent
+      tags:
+      - AI Agent
+  /ai/agent/execute:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Approved action plan
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controllers.executeAgentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+      summary: Execute approved AI Agent plan
+      tags:
+      - AI Agent
   /dashboard/summary:
     get:
       responses:

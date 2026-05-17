@@ -29,5 +29,10 @@ func writeServiceError(c *gin.Context, err error) {
 		utils.Error(c, http.StatusNotFound, "Data not found", nil)
 		return
 	}
+	var aiProvider services.AIProviderError
+	if errors.As(err, &aiProvider) {
+		utils.Error(c, http.StatusBadGateway, aiProvider.Error(), map[string]string{"ai": aiProvider.Error()})
+		return
+	}
 	utils.Error(c, http.StatusInternalServerError, "Internal server error", nil)
 }

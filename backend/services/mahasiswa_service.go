@@ -16,7 +16,14 @@ type MahasiswaRepository interface {
 	Delete(ctx context.Context, id uint) error
 	FindByID(ctx context.Context, id uint) (*models.Mahasiswa, error)
 	FindByNIM(ctx context.Context, nim string, excludeID *uint) (*models.Mahasiswa, error)
+	FindDuplicateNames(ctx context.Context) ([]DuplicateNameGroup, error)
 	List(ctx context.Context, params MahasiswaListParams) ([]models.Mahasiswa, int64, error)
+}
+
+type DuplicateNameGroup struct {
+	Nama  string   `json:"nama"`
+	Total int64    `json:"total"`
+	NIMs  []string `json:"nims"`
 }
 
 type MahasiswaInput struct {
@@ -89,6 +96,14 @@ func (s *MahasiswaService) Delete(ctx context.Context, id uint) error {
 
 func (s *MahasiswaService) FindByID(ctx context.Context, id uint) (*models.Mahasiswa, error) {
 	return s.repo.FindByID(ctx, id)
+}
+
+func (s *MahasiswaService) FindByNIM(ctx context.Context, nim string) (*models.Mahasiswa, error) {
+	return s.repo.FindByNIM(ctx, strings.TrimSpace(nim), nil)
+}
+
+func (s *MahasiswaService) FindDuplicateNames(ctx context.Context) ([]DuplicateNameGroup, error) {
+	return s.repo.FindDuplicateNames(ctx)
 }
 
 func (s *MahasiswaService) List(ctx context.Context, params MahasiswaListParams) ([]models.Mahasiswa, int64, MahasiswaListParams, error) {

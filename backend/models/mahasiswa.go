@@ -9,7 +9,7 @@ type Mahasiswa struct {
 	Umur         int       `gorm:"not null" json:"umur"`
 	TanggalLahir time.Time `gorm:"type:date;not null" json:"tanggal_lahir"`
 	Alamat       string    `gorm:"type:text;not null" json:"alamat"`
-	Email        string    `gorm:"size:100;uniqueIndex" json:"email,omitempty"`
+	Email        string    `gorm:"size:100;uniqueIndex:idx_mahasiswa_email,where:email <> ''" json:"email,omitempty"`
 	JurusanID    uint      `gorm:"not null;index" json:"jurusan_id"`
 	Jurusan      Jurusan   `gorm:"constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;" json:"jurusan,omitempty"`
 	CreatedAt    time.Time `json:"created_at"`

@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './layouts/AppShell'
+import { AIAgentPage } from './pages/AIAgentPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { JurusanFormPage } from './pages/JurusanFormPage'
 import { JurusanListPage } from './pages/JurusanListPage'
@@ -13,6 +14,7 @@ export default function App() {
       <Route element={<AppShell />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/ai-agent" element={<AIAgentPage />} />
         <Route path="/jurusan" element={<JurusanListPage />} />
         <Route path="/jurusan/create" element={<JurusanFormPage />} />
         <Route path="/jurusan/edit/:id" element={<JurusanFormPage />} />
@@ -24,4 +26,3 @@ export default function App() {
     </Routes>
   )
 }
-

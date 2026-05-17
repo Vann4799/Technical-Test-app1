@@ -69,23 +69,23 @@ export function MahasiswaFormPage() {
   if (jurusanQuery.isError) return <ErrorState error={jurusanQuery.error} />
 
   return (
-    <Panel className="max-w-5xl overflow-hidden">
-      <form className="space-y-6" onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
-        <div className="border-b border-slate-200/80 bg-slate-50/70 p-5">
+    <Panel className="mx-auto max-w-5xl overflow-hidden">
+      <form className="space-y-4 sm:space-y-6" onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
+        <div className="border-b border-zinc-200/80 bg-zinc-50/75 p-4 sm:p-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-              <GraduationCap size={21} />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-100 text-zinc-800 sm:h-11 sm:w-11">
+              <GraduationCap size={20} />
             </div>
-            <div>
-              <h2 className="text-lg font-extrabold text-slate-950">
+            <div className="min-w-0">
+              <h2 className="text-base font-extrabold text-zinc-950 sm:text-lg">
                 {isEdit ? 'Edit Mahasiswa' : 'Tambah Mahasiswa'}
               </h2>
-              <p className="text-sm font-medium text-slate-500">Kelola identitas, kontak, dan jurusan mahasiswa.</p>
+              <p className="text-sm font-medium text-zinc-500">Kelola identitas, kontak, dan jurusan mahasiswa.</p>
             </div>
           </div>
         </div>
 
-        <div className="space-y-5 px-5">
+        <div className="space-y-4 px-3 sm:space-y-5 sm:px-5">
           {mutation.isError ? <ErrorState error={mutation.error} /> : null}
 
           <FormSection icon={UserRound} title="Identitas Mahasiswa">
@@ -128,18 +128,18 @@ export function MahasiswaFormPage() {
             </div>
           </FormSection>
 
-          <div className="flex items-start gap-3 rounded-xl border border-sky-100 bg-sky-50 p-4 text-sm text-sky-800">
+          <div className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-sm text-zinc-700 sm:p-4">
             <MapPin className="mt-0.5 shrink-0" size={18} />
             <p className="font-medium">Pastikan jurusan sudah tersedia sebelum menambahkan mahasiswa baru.</p>
           </div>
         </div>
-        <div className="flex justify-end gap-2 border-t border-slate-200/80 bg-slate-50/70 p-5">
+        <div className="grid grid-cols-2 gap-2 border-t border-zinc-200/80 bg-zinc-50/75 p-3 sm:flex sm:justify-end sm:p-5">
           <Link to="/mahasiswa">
-            <Button type="button" variant="secondary">
+            <Button type="button" variant="secondary" className="w-full sm:w-auto">
               <Undo2 size={16} /> Batal
             </Button>
           </Link>
-          <Button type="submit" disabled={mutation.isPending}>
+          <Button type="submit" className="w-full sm:w-auto" disabled={mutation.isPending}>
             <Save size={16} /> Simpan
           </Button>
         </div>
@@ -150,12 +150,12 @@ export function MahasiswaFormPage() {
 
 function FormSection({ icon: Icon, title, children }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4">
+    <section className="rounded-xl border border-zinc-200 bg-white/80 p-3 sm:p-4">
       <div className="mb-4 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700">
           <Icon size={17} />
         </div>
-        <p className="text-sm font-bold text-slate-900">{title}</p>
+        <p className="text-sm font-bold text-zinc-900">{title}</p>
       </div>
       {children}
     </section>

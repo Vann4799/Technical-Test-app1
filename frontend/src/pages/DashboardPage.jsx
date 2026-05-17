@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, GraduationCap, TrendingUp, Users } from 'lucide-react'
+import { TrendingUp } from 'lucide-react'
 import { dashboardApi } from '../api/dashboard'
 import { mahasiswaApi } from '../api/mahasiswa'
 import { Panel } from '../components/Panel'
@@ -24,16 +24,18 @@ export function DashboardPage() {
   const recent = mahasiswaQuery.data?.data ?? []
 
   return (
-    <div className="space-y-6">
-      <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#0d1b2f] p-5 text-white shadow-[0_22px_60px_rgba(15,23,42,0.16)]">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-emerald-200">Ringkasan Akademik</p>
-            <h2 className="mt-2 max-w-2xl text-2xl font-extrabold tracking-normal md:text-3xl">
+    <div className="space-y-4 sm:space-y-6">
+      <section className="-mx-4 overflow-hidden border-y border-zinc-200/80 bg-gradient-to-br from-zinc-950 via-zinc-800 to-zinc-600 px-4 py-5 text-white shadow-sm sm:mx-0 sm:rounded-2xl sm:border sm:p-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wide text-zinc-300 sm:text-sm sm:normal-case sm:tracking-normal">
+              Ringkasan Akademik
+            </p>
+            <h2 className="mt-2 max-w-2xl text-[1.45rem] font-extrabold leading-tight tracking-normal sm:text-2xl md:text-3xl">
               Pantau mahasiswa, jurusan, dan distribusi relasi dari satu dashboard.
             </h2>
           </div>
-          <div className="grid grid-cols-3 gap-3 rounded-xl bg-white/8 p-3 text-center">
+          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-white/10 p-2 text-center shadow-inner sm:gap-3 sm:rounded-xl sm:p-3">
             <MiniSignal label="Mahasiswa" value={summary.total_mahasiswa} />
             <MiniSignal label="Jurusan" value={summary.total_jurusan} />
             <MiniSignal label="Relasi" value={stats.length} />
@@ -41,38 +43,32 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Metric title="Total Mahasiswa" value={summary.total_mahasiswa} icon={Users} tone="emerald" />
-        <Metric title="Total Jurusan" value={summary.total_jurusan} icon={BookOpen} tone="amber" />
-        <Metric title="Relasi Aktif" value={stats.length} icon={GraduationCap} tone="sky" />
-      </div>
-
-      <div className="grid gap-5 xl:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-4 xl:grid-cols-[1fr_1.4fr] xl:gap-5">
         <Panel>
-          <div className="border-b border-slate-200/80 p-5">
+          <div className="border-b border-zinc-200/80 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-bold text-slate-950">Statistik Jurusan</h2>
-                <p className="text-sm font-medium text-slate-500">Distribusi mahasiswa per jurusan.</p>
+                <h2 className="text-[1.05rem] font-bold text-zinc-950 sm:text-base">Statistik Jurusan</h2>
+                <p className="text-sm font-medium text-zinc-500">Distribusi mahasiswa per jurusan.</p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <TrendingUp size={19} />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-100 text-zinc-800 sm:h-10 sm:w-10">
+                <TrendingUp size={18} />
               </div>
             </div>
           </div>
-          <div className="space-y-4 p-5">
+          <div className="space-y-3 p-3 sm:space-y-4 sm:p-5">
             {stats.length === 0 ? (
               <EmptyState label="Belum ada statistik." />
             ) : (
               stats.map((item) => (
-                <div key={item.jurusan_id} className="rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+                <div key={item.jurusan_id} className="rounded-xl border border-zinc-200/80 bg-zinc-50/75 p-3">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-bold text-slate-800">{item.nama_jurusan}</span>
-                    <span className="font-semibold text-slate-500">{item.total} mahasiswa</span>
+                    <span className="font-bold text-zinc-800">{item.nama_jurusan}</span>
+                    <span className="font-semibold text-zinc-500">{item.total} mahasiswa</span>
                   </div>
                   <div className="mt-3 h-2.5 rounded-full bg-white">
                     <div
-                      className="h-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-sky-400"
+                      className="h-2.5 rounded-full bg-gradient-to-r from-zinc-900 via-zinc-500 to-zinc-300"
                       style={{
                         width: `${Math.min(100, (item.total / Math.max(summary.total_mahasiswa, 1)) * 100)}%`,
                       }}
@@ -85,9 +81,9 @@ export function DashboardPage() {
         </Panel>
 
         <Panel>
-          <div className="border-b border-slate-200/80 p-5">
-            <h2 className="font-bold text-slate-950">Mahasiswa Terbaru</h2>
-            <p className="text-sm font-medium text-slate-500">Data terakhir dari API mahasiswa.</p>
+          <div className="border-b border-zinc-200/80 p-4 sm:p-5">
+            <h2 className="text-[1.05rem] font-bold text-zinc-950 sm:text-base">Mahasiswa Terbaru</h2>
+            <p className="text-sm font-medium text-zinc-500">Data terakhir dari API mahasiswa.</p>
           </div>
           {mahasiswaQuery.isLoading ? (
             <LoadingState />
@@ -102,7 +98,7 @@ export function DashboardPage() {
               </div>
               <div className="hidden overflow-x-auto sm:block">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50/90 text-xs uppercase text-slate-500">
+                  <thead className="bg-zinc-50/90 text-xs uppercase text-zinc-500">
                     <tr>
                       <th className="px-4 py-3">NIM</th>
                       <th className="px-4 py-3">Nama</th>
@@ -110,24 +106,24 @@ export function DashboardPage() {
                       <th className="px-4 py-3">Dibuat</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-zinc-100">
                     {recent.map((item) => (
-                      <tr key={item.id} className="table-row-hover hover:bg-emerald-50/40">
-                        <td className="px-4 py-4 font-bold text-slate-900">{item.nim}</td>
+                      <tr key={item.id} className="table-row-hover hover:bg-zinc-50/80">
+                        <td className="px-4 py-4 font-bold text-zinc-900">{item.nim}</td>
                         <td className="px-4 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900 text-xs font-bold text-white">
                               {item.nama?.slice(0, 2).toUpperCase()}
                             </div>
-                            <span className="font-semibold text-slate-800">{item.nama}</span>
+                            <span className="font-semibold text-zinc-800">{item.nama}</span>
                           </div>
                         </td>
                         <td className="px-4 py-4">
-                          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                          <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-bold text-zinc-700">
                             {item.jurusan?.nama_jurusan ?? '-'}
                           </span>
                         </td>
-                        <td className="px-4 py-4 text-slate-500">{formatDate(item.created_at)}</td>
+                        <td className="px-4 py-4 text-zinc-500">{formatDate(item.created_at)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -141,45 +137,23 @@ export function DashboardPage() {
   )
 }
 
-function Metric({ title, value, icon: Icon, tone }) {
-  const tones = {
-    emerald: 'bg-emerald-50 text-emerald-700',
-    amber: 'bg-amber-50 text-amber-700',
-    sky: 'bg-sky-50 text-sky-700',
-  }
-  return (
-    <Panel className="p-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-semibold text-slate-500">{title}</p>
-          <p className="mt-2 text-4xl font-extrabold text-slate-950">{compactNumber(value)}</p>
-          <p className="mt-2 text-xs font-semibold text-slate-400">Tersinkron dari database</p>
-        </div>
-        <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${tones[tone]}`}>
-          <Icon size={22} />
-        </div>
-      </div>
-    </Panel>
-  )
-}
-
 function RecentMobileItem({ item }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+    <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-3">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900 text-xs font-bold text-white">
           {item.nama?.slice(0, 2).toUpperCase()}
         </div>
         <div className="min-w-0">
-          <p className="truncate font-bold text-slate-900">{item.nama}</p>
-          <p className="text-xs font-semibold text-slate-500">{item.nim}</p>
+          <p className="truncate font-bold text-zinc-900">{item.nama}</p>
+          <p className="text-xs font-semibold text-zinc-500">{item.nim}</p>
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-        <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700">
+        <span className="rounded-full border border-zinc-200 bg-white px-2.5 py-1 font-bold text-zinc-700">
           {item.jurusan?.nama_jurusan ?? '-'}
         </span>
-        <span className="font-semibold text-slate-500">{formatDate(item.created_at)}</span>
+        <span className="font-semibold text-zinc-500">{formatDate(item.created_at)}</span>
       </div>
     </div>
   )
@@ -187,9 +161,9 @@ function RecentMobileItem({ item }) {
 
 function MiniSignal({ label, value }) {
   return (
-    <div className="min-w-20 rounded-lg bg-white/8 px-3 py-2">
-      <p className="text-xl font-extrabold">{compactNumber(value)}</p>
-      <p className="mt-1 text-[11px] font-semibold text-slate-300">{label}</p>
+    <div className="min-w-0 rounded-xl border border-white/10 bg-white/10 px-2 py-2.5 sm:rounded-lg sm:px-3 sm:py-2">
+      <p className="text-xl font-extrabold sm:text-xl">{compactNumber(value)}</p>
+      <p className="mt-1 truncate text-[10px] font-semibold text-zinc-300 sm:text-[11px]">{label}</p>
     </div>
   )
 }
